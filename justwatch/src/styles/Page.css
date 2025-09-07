@@ -1,0 +1,93 @@
+.page-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-areas: 
+    "north europe asia africa pacific"
+    "south europe central africa middle";
+  gap: 30px;
+  padding: 40px 60px;
+  color: #bbb;
+  font-family: Arial, sans-serif;
+  width: 100%;
+  max-width: 1600px; 
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.region h4 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #fff;
+}
+
+.region ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  column-count: 1;     
+  column-gap: 20px;    
+}
+
+.region li {
+  margin: 6px 0;
+  font-size: 15px;
+  color: #2a6496;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  white-space: normal;
+  word-wrap: break-word;
+  break-inside: avoid;
+}
+
+.region li:hover {
+  color: #c4c4c4;
+}
+
+
+.europe ul {
+  column-count: 2;
+}
+
+
+.north   { grid-area: north; }
+.south   { grid-area: south; }   
+.europe  { grid-area: europe; }
+.asia    { grid-area: asia; }
+.central { grid-area: central; }
+.africa  { grid-area: africa; }
+.pacific { grid-area: pacific; }
+.middle  { grid-area: middle; }
+
+@media (max-width: 1024px) {
+  .page-container {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-areas:
+      "north europe"
+      "south europe"
+      "asia africa"
+      "central pacific"
+      "middle middle";
+  }
+}
+
+@media (max-width: 768px) {
+  .page-container {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "north"
+      "south"
+      "europe"
+      "asia"
+      "central"
+      "africa"
+      "pacific"
+      "middle";
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .region li {
+    font-size: 14px;
+  }
+}
